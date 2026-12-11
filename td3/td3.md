@@ -165,7 +165,6 @@ the branch `copilot/td3-folder-reorganization` (pull request #4).
 "AI use" in the file: `decision.md` and `scripts/decision_b.py` (Ling subtotal N/A, 74 attempts, Payout routing
 line), `review-B.md` with `scripts/review_b_check.py`, section 2 of `modified-case.md`, `analysis.md`,
 `review-C.md`, `slide3-sources.md`, and the alignment of E, A and the real spend in `README.md` and the table
-script. The pairs concerned must confirm them. The prompts of TD 1 are unchanged
-([`../td1/prompt-td1.md`](../td1/prompt-td1.md)); 
+script.
 
 

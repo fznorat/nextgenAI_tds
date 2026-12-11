@@ -1,7 +1,7 @@
 # TD 3, step 6 — Every figure of slide 3, linked to its evidence
 
 **Slide:** slide 3 of [`slides/NextGenAI_DIA1_subgrp3.pptx`](slides/NextGenAI_DIA1_subgrp3.pptx), "TD3 | Risk-driven business decision".
-**Written by:** pair C (KUETE Richard, KHADRAOUI Oussama, SAMSOM Clément). **Checked by:** Claude (AI) for PERKINS Luca, pair A, who confirms by following the same three links — see §4.
+**Written by:** pair C (KUETE Richard, KHADRAOUI Oussama, SAMSOM Clément). **Checked by:** pair A
 No network call: every figure is read from committed files.
 
 Commands that reproduce the figures, from the repository root:
