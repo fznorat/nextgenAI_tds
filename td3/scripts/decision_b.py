@@ -13,11 +13,11 @@ E, A = 50, 5
 M120, M20, Q, C, D, L = ('openai/gpt-oss-120b','openai/gpt-oss-20b','qwen/qwen3.8-27b','cohere/north-mini-code:free','dots-studio/dots-3-note-preview:free','inclusionai/ling-3.0-flash-sante:free')
 def read(p):
     with p.open(encoding='utf-8-sig', newline='') as f: return list(csv.DictReader(f))
-rows = read(ROOT/'td1/data/traces/traces-td1.csv') + read(TD3/'traces-day-model.csv')
+rows = read(ROOT/'td1/data/traces/traces-td1.csv') + read(TD3/'data/traces-day-model.csv')
 refs = {r['case_id']:int(r['revenue_cents']) for r in read(ROOT/'td1/data/references/reference-td1.csv')}
 cases = sorted(refs)
 assert len(cases)==20
-prices = {r['model_id']:r for r in read(TD3/'day-prices.csv')}
+prices = {r['model_id']:r for r in read(TD3/'data/day-prices.csv')}
 by = defaultdict(list)
 for r in rows: by[r['case_id'],r['model_requested']].append(r)
 for rs in by.values(): rs.sort(key=lambda r:int(r['attempts'] or 1))

@@ -2,20 +2,20 @@
 
 **Who:** pair A — VERDES Adrian (this file) and PERKINS Luca.
 **Session:** 3, 11 December 2026. **Repository state checked:** commit `9427061`.
-**Inputs checked:** [`analysis.md`](analysis.md) and [`scripts/analysis_c.py`](scripts/analysis_c.py)
-(pair C, Kuete Tiomela Richard), [`traces-day-model.csv`](traces-day-model.csv),
-[`day-prices.csv`](day-prices.csv) and [`modified-case-en.md`](modified-case-en.md)
+**Inputs checked:** [`analysis.md`](../analysis.md) and [`scripts/analysis_c.py`](../scripts/analysis_c.py)
+(pair C, Kuete Tiomela Richard), [`traces-day-model.csv`](../data/traces-day-model.csv),
+[`day-prices.csv`](../data/day-prices.csv) and [`modified-case-en.md`](../data/modified-case-en.md)
 (Luca Perkins, commit `2aaf5e2`).
 
-**What this file is, and is not.** [`analysis.md`](analysis.md) states that pair C's cost figures
+**What this file is, and is not.** [`analysis.md`](../analysis.md) states that pair C's cost figures
 *"must equal the lines of pair A's configuration table"*. Before building that table, pair A checked
 those figures: **0 difference**, on the re-run and on an independent recomputation. So this is
 step 1 evidence, the ground the table stands on.
 
 It is **not** a step 4 cross-review file. In step 4 each pair reviews another's work and signs its
-own file: pair A reviews pair B in `review-A.md`, pair B reviews pair C in
-`review-B.md`, pair C reviews pair A's table in `review-C.md`. Those three stay for their authors;
-the result below is simply that pair C's `review-C.md` has no difference to report.
+own file: pair A reviews pair B in `../review-A.md`, pair B reviews pair C in
+`../review-B.md`, pair C reviews pair A's table in `../review-C.md`. Those three stay for their authors;
+the result below is simply that pair C's `../review-C.md` has no difference to report.
 
 No network call was made. Every figure below is read from committed files.
 
@@ -28,20 +28,20 @@ python td3/scripts/check_step1_inputs.py > td3/outputs/check_step1_inputs.txt   
 
 | My output | What it is |
 |---|---|
-| [`outputs/rerun-analysis_c-pairA.txt`](outputs/rerun-analysis_c-pairA.txt) | pair C's script, run on my machine (Python 3.13.16, Windows) |
-| [`outputs/check_step1_inputs.txt`](outputs/check_step1_inputs.txt) | my independent recomputation, 37 comparisons |
-| [`scripts/check_step1_inputs.py`](scripts/check_step1_inputs.py) | the script of that recomputation |
+| [`outputs/rerun-analysis_c-pairA.txt`](../outputs/rerun-analysis_c-pairA.txt) | pair C's script, run on my machine (Python 3.13.16, Windows) |
+| [`outputs/check_step1_inputs.txt`](../outputs/check_step1_inputs.txt) | my independent recomputation, 37 comparisons |
+| [`scripts/check_step1_inputs.py`](../scripts/check_step1_inputs.py) | the script of that recomputation |
 
 ## 2. Re-run of pair C's script: identical
 
-My output and the committed [`outputs/analysis_c.txt`](outputs/analysis_c.txt) are the **same 1 634
+My output and the committed [`outputs/analysis_c.txt`](../outputs/analysis_c.txt) are the **same 1 634
 bytes**, and `diff` returns nothing. The script reads only committed files, so this shows that the
 committed output really comes from the committed script and traces — it does not by itself confirm
 the figures, which is why section 3 recomputes them.
 
 ## 3. Independent recomputation: 0 difference on 37 figures
 
-[`scripts/check_step1_inputs.py`](scripts/check_step1_inputs.py) recomputes the same quantities by a
+[`scripts/check_step1_inputs.py`](../scripts/check_step1_inputs.py) recomputes the same quantities by a
 different route, so that agreement means something. The deliberate differences of method:
 
 - the verdict of a cell is **recomputed from `value` against `reference`**, instead of trusting the
@@ -91,7 +91,7 @@ which model is better.
 
 ## 4. The day's data (Luca's files): usable as they are
 
-| Check on `traces-day-model.csv` | Result |
+| Check on `../data/traces-day-model.csv` | Result |
 |---|---|
 | Rows / questions | 20 rows, C01 to C20 complete, one model only (`ling-3.0-flash-sante:free`) |
 | `nature` | `replay` on all 20 rows — correctly labelled, these are **not** calls of 11 December |
@@ -99,10 +99,10 @@ which model is better.
 | HTTP status | 200 on all 20, token counters present on all 20 |
 | References | identical to the TD 1 references on the 20 questions |
 | `verdict` column | consistent with value against reference on all 20 rows |
-| `traces-day-model.ndjson` | agrees with the CSV on `case_id` and `value`, 20 lines |
+| `../data/traces-day-model.ndjson` | agrees with the CSV on `case_id` and `value`, 20 lines |
 | `cost_native` | 0 on all 20 rows → real spend 0 on the free route; the API equivalent stays N/A |
 
-`day-prices.csv` carries the six models with `price_date`, `price_source` and `status`, and keeps
+`../data/day-prices.csv` carries the six models with `price_date`, `price_source` and `status`, and keeps
 the kit's older prices in separate columns — which is what lets us see that **the two Groq prices
 more than doubled** since 5 October (120b 0.15/0.60 → 0.33/0.71; 20b 0.075/0.30 → 0.17/0.36) while
 Qwen is unchanged. The three free routes are `N/A`, dated and sourced, never 0.
@@ -129,20 +129,20 @@ pair A's:
 4. **`td3/README.md` with one call computed by hand** — question, model, input and output tokens,
    prices, result — plus the command that rebuilds the table from the root of a fresh clone. This
    is a named step 1 deliverable and nothing in the repository covers it.
-5. **The routing-rule line.** [`analysis.md`](analysis.md) row 6 says *"from pair A's table"* for
+5. **The routing-rule line.** [`analysis.md`](../analysis.md) row 6 says *"from pair A's table"* for
    the cost of our TD 2 rule — a placeholder pointing at us, not a result.
 6. **The 3-of-5 quorum** (optional, "you can add it"). Neither `analysis_c.py` nor `analysis.md`
-   has it, although [`td3.md`](td3.md) §1.2 hands it over as N/A with coverage 3/5 priced and a
+   has it, although [`td3.md`](../td3.md) §1.2 hands it over as N/A with coverage 3/5 priced and a
    known subtotal of 0.0013277 USD. Either the line goes in with its coverage, or we write why not.
 
 Not pair A's, but blocking: **`E` and `A`**, the cost of an error and of an abstention, are pair B's
-(`decision.md`). Pair C's sections 3 and 5 are stalled on them (`[to complete with pair B]`), and so
-is pair A's step 4 review — `review-A.md` cannot recompute a decision that is not
+(`../decision.md`). Pair C's sections 3 and 5 are stalled on them (`[to complete with pair B]`), and so
+is pair A's step 4 review — `../review-A.md` cannot recompute a decision that is not
 written yet.
 
 ## 6. Appendix — first figures of the withdrawal (Step 5, **not** part of the cross-check above)
 
-`modified-case-en.md` withdraws `openai/gpt-oss-120b`: HTTP 404, no value, no token counter, cost 0;
+`../data/modified-case-en.md` withdraws `openai/gpt-oss-120b`: HTTP 404, no value, no token counter, cost 0;
 the member stays in n and does not vote. Our sub-group called 120b directly in TD 1, so the
 withdrawn model is 120b itself. Recomputed from the same traces, for us to compare before we write
 `modified-case-table.csv`:

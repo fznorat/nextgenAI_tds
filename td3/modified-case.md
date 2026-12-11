@@ -1,6 +1,6 @@
 # TD 3, step 5 — the modified case of the day
 
-**The fact** ([`modified-case-en.md`](modified-case-en.md)): this morning the provider withdrew
+**The fact** ([`data/modified-case-en.md`](data/modified-case-en.md)): this morning the provider withdrew
 `openai/gpt-oss-120b`. Every call to it is refused before any answer — HTTP 404, no value, no token
 counter — and no other route serves this exact model, so the paid route
 `groq-developer:openai/gpt-oss-120b` of our routing rule is withdrawn with it. Prices and the other

@@ -8,8 +8,8 @@ Reads only committed files, makes no network call. Run from the repository root:
 
 Inputs
     td1/data/traces/traces-td1.csv    106 real attempts on the five TD 1 models
-    td3/traces-day-model.csv          20 replayed attempts on the day model
-    td3/day-prices.csv                prices of the day, 2026-12-02, with their source
+    td3/data/traces-day-model.csv     20 replayed attempts on the day model
+    td3/data/day-prices.csv           prices of the day, 2026-12-02, with their source
     td2/C/scripts/atelier-routage-td2.py   the routing rule of TD 2 (read, restated below)
 
 Output
@@ -45,8 +45,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TRACES = ROOT / "td1/data/traces/traces-td1.csv"
-DAY_TRACES = ROOT / "td3/traces-day-model.csv"
-PRICES = ROOT / "td3/day-prices.csv"
+DAY_TRACES = ROOT / "td3/data/traces-day-model.csv"
+PRICES = ROOT / "td3/data/day-prices.csv"
 OUT_CSV = ROOT / "td3/analysis/csv/configuration-comparison.csv"
 N_QUESTIONS = 20
 
@@ -57,7 +57,7 @@ COHERE = "cohere/north-mini-code:free"
 DOTS = "dots-studio/dots-3-note-preview:free"
 DAY = "inclusionai/ling-3.0-flash-sante:free"
 
-TRACE_OF = {DAY: "td3/traces-day-model.csv"}          # everything else is the TD 1 trace file
+TRACE_OF = {DAY: "td3/data/traces-day-model.csv"}     # everything else is the TD 1 trace file
 TD1_FILE = "td1/data/traces/traces-td1.csv"
 
 # --------------------------------------------------------------------------
@@ -385,7 +385,7 @@ def main():
          "The HTTP 429 on C19 was retried and the retry answered, so the line has no abstention."),
         (M120, "real",
          "One run per cell at temperature 0 on twenty questions: no error rate, no ranking. "
-         "The model withdrawn by the provider on 11 December, see td3/modified-case-en.md."),
+         "The model withdrawn by the provider on 11 December, see td3/data/modified-case-en.md."),
         (DAY, "replay",
          "Replayed line: the counters come from the run of 2026-09-25, not from a call of "
          "11 December, and are not a consumption of the day. No paid route of the exact same "

@@ -29,8 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TRACES = ROOT / "td1/data/traces/traces-td1.csv"
-DAY_TRACES = ROOT / "td3/traces-day-model.csv"
-PRICES = ROOT / "td3/day-prices.csv"
+DAY_TRACES = ROOT / "td3/data/traces-day-model.csv"
+PRICES = ROOT / "td3/data/day-prices.csv"
 N = 20
 Z = 1.96
 

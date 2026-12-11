@@ -12,7 +12,7 @@ import csv, math
 
 E, A, Z = 50.0, 5.0, 1.96
 PRICE = {}
-for r in csv.DictReader(open("td3/day-prices.csv", encoding = "utf-8", newline = "")):
+for r in csv.DictReader(open("td3/data/day-prices.csv", encoding = "utf-8", newline = "")):
     if r["input_usd_per_million"] != "N/A":
         PRICE[r["provider"] + ":" + r["model_id"]] = (float(r["input_usd_per_million"]), float(r["output_usd_per_million"]))
 reference = {r["case_id"]: int(r["revenue_cents"]) for r in csv.DictReader(open("td1/data/references/reference-td1.csv", encoding = "utf-8", newline = ""))}
