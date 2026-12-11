@@ -45,41 +45,47 @@ in the panel and does not vote, so three of the four remaining must agree.
 
 ## 2. The new decision — pair B
 
-To keep: the use case, the cost of an error `E` and the cost of an abstention `A`. The figures below
-use the ones published in [`analysis.md`](analysis.md) — figure shown to the customer,
-**E = 200 USD per error, A = 2 USD per abstention**. Recomputed on the new table with
-`total = calls per question + (wrong / 20) x E + (no answer / 20) x A`:
+To keep: the use case, the cost of an error `E` and the cost of an abstention `A` of
+[`decision.md`](decision.md) — a revenue figure shown to a customer and used for a refund or payout,
+**E = 50 USD per error, A = 5 USD per abstention** (hypothetical allowances, not measured losses).
+Recomputed on the new table with `total = calls per question + (wrong / 20) x E + (no answer / 20) x A`
+(outputs of [`scripts/analysis_c.py`](scripts/analysis_c.py), section "Modified case of the day"):
 
-| Configuration | Before | After | Total after |
+| Configuration | Right / wrong / none before → after | Errors + abstentions before → after (USD/q) | Total after (USD/q) |
 |---|---|---|---|
-| `gpt-oss-20b` alone | 20.0002056 | 20.0002056 | complete |
-| `gpt-oss-120b` alone | 10.0003841 | 2.0000000 | complete, **and meaningless — see below** |
-| routing rule — payout | 0.0002451 | **0.0003521** | complete |
-| routing rule — dashboard | N/A, err+abst 0.20 | N/A, err+abst 0.20 | **N/A** |
-| routing rule — customer | N/A, err+abst 0.20 | N/A, err+abst 0.40 | **N/A** |
-| 2-of-3 quorum of the day | N/A, err+abst 10.00 | N/A, err+abst **0.40** | **N/A** |
-| 2-of-3 quorum of TD 2 | N/A, err+abst 20.20 | N/A, err+abst 20.70 | **N/A** |
-| 3-of-5 quorum | N/A, err+abst 10.30 | N/A, err+abst 10.50 | **N/A** |
+| `gpt-oss-20b` alone | 18 / 2 / 0 → 18 / 2 / 0 | 5.00 → 5.00 | 5.0002056 |
+| `gpt-oss-120b` alone | 19 / 1 / 0 → **0 / 0 / 20** | 2.50 → 5.00 | 5.0000000 — **absent, see below** |
+| routing rule — payout | 20 / 0 / 0 → 20 / 0 / 0 | 0.00 → 0.00 | **0.0003521** (complete) |
+| routing rule — dashboard | 18 / 0 / 2 → 18 / 0 / 2 | 0.50 → 0.50 | N/A |
+| routing rule — customer | 18 / 0 / 2 → 16 / 0 / 4 | 0.50 → 1.00 | N/A |
+| 2-of-3 quorum of the day | 19 / 1 / 0 → 16 / 0 / 4 | 2.50 → 1.00 | N/A |
+| 2-of-3 quorum of TD 2 | 16 / 2 / 2 → 11 / 2 / 7 | 5.50 → 6.75 | N/A |
+| 3-of-5 quorum | 16 / 1 / 3 → 14 / 1 / 5 | 3.25 → 3.75 | N/A |
 
-More than three configurations are costed, and for every line whose cost of calls is N/A the error
-and abstention part is written with the total declared N/A.
+More than three configurations are costed, and for every line whose cost of calls is N/A the error and
+abstention part is written with the total declared N/A.
 
-**The trap to state out loud.** The withdrawn model alone now shows the second lowest total,
-2.0000000 USD per question, because it has no error: it answers nothing, so its 20 abstentions cost
-20/20 x 2 = 2 USD and its calls cost 0. **A configuration that answers nothing is not cheap, it is
-absent.** It must be excluded from the comparison, not ranked in it — the figure is only in the
-table because the statement asks for every line.
+**The trap to state out loud.** The withdrawn model alone now shows a total of 5.0000000 USD per question,
+*below* the 5.0002056 of `gpt-oss-20b` alone, because it has no error: it answers nothing, so its 20 abstentions
+cost 20/20 x 5 = 5 USD and its calls cost 0. **A configuration that answers nothing is not cheap, it is absent.**
+It must be excluded from the comparison, not ranked in it — the figure is only in the table because the
+statement asks for every line.
 
-**Recommendation and its check: pair B.** What the table supports: the routing rule on the payout
-use is the only line that is both fully costed and without a wrong answer, and its check is the
-deterministic reference recomputation. The use case named in `analysis.md` is a figure shown to the
-customer, for which the rule applies a 2-of-3 quorum per family and a 3-of-5 on F4, and that
-variant is N/A on cost with 4 abstentions out of 20.
+**Recommendation after the withdrawal: the routing rule on the payout use**, that is the deterministic
+`reference` recomputation of the amount on every question, with the independent approval of
+[`decision.md`](decision.md) before any payment. It is the only line that is both fully costed (0.0003521 USD
+per question) and without a wrong answer or an abstention (20 / 0 / 0). The customer variant now abstains four
+times out of twenty: 1.00 USD per question in abstentions, up from 0.50, plus an API cost that stays N/A. No
+tipping point separates the two: the payout rule is cheaper for any non-negative price of the customer
+variant's calls. **Named check:** recompute the amount with the reference query and compare it with the
+model's value; a mismatch goes to an analyst. **Caveat:** the reference query exists for each of the twenty
+questions of this bench; writing and maintaining it for a new question is not measured, and in production
+there is no answer key (limits of [`analysis.md`](analysis.md) section 6).
 
 **What the withdrawal costs per question**, for the payout variant of the rule:
 `0.0003521 − 0.0002451 = +0.0001070 USD per question`, that is **+43.7 %** — because `qwen` replaces
-`gpt-oss-120b` on F2 at 0.80 / 4.00 USD per million instead of 0.33 / 0.71. Pair B completes this
-line for whichever configuration it recommends.
+`gpt-oss-120b` on F2 at 0.80 / 4.00 USD per million instead of 0.33 / 0.71. For the customer variant the cost
+is in abstentions: two more questions go to an analyst, +0.50 USD per question at A = 5.
 
 ## 3. The difference explained, line by line
 
@@ -107,7 +113,8 @@ consequences for the oral:
    which rests on one line of `decision.md` and not on a measurement.
 2. **The tipping point of [`analysis.md`](analysis.md) §3 loses one of its two configurations.**
    `gpt-oss-120b` alone no longer answers, so `gpt-oss-20b` alone is the only single model left with
-   a complete cost, and it must be compared with the rule instead.
+   a complete cost, and it must be compared with the rule instead (recomputed in [`analysis.md`](analysis.md)
+   §7: E\* = 10 + 10 p USD per error against the day panel, and E\* = 49.9979 USD against answering nothing).
 
 ## Checks before the commit
 
@@ -120,4 +127,6 @@ consequences for the oral:
       model of the routing rule too: the fallback to qwen on F2 is covered by the same check as the
       first call (`reference` on the payout use, 2-of-3 on the customer use).
 - [x] Each figure of section 2 is read in the new table.
-- [ ] Section 2's recommendation and the `E` / `A` of `decision.md` — pair B.
+- [x] Section 2's recommendation and the `E` / `A` of `decision.md` — pair B (written with Claude, see the last line).
+
+*AI use: section 2 (the new decision, pair B's part) and its recomputation with E = 50 and A = 5 were written with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair B must confirm it.*

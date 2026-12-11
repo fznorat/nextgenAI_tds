@@ -53,6 +53,11 @@ payment) follows from the figures of section 2 of `decision.md`; it is written a
 
 ## 3. What was fixed
 
-*[to fill: pair B's answer on items 2, 3 and 4, with the commit hash]*
+- Item 2 (known subtotal of the day-model line): [`decision.md`](decision.md) and [`scripts/decision_b.py`](scripts/decision_b.py) now write N/A, not 0.000000000, for a line with no costable call.
+- Item 3 (73 against 74 attempts): pair B aligns on pair A's count — first call of `gpt-oss-20b` on C10, then the reference check — so the customer line reads 74 attempts, 40/68, 0.025133670 USD in both tables; outcomes unchanged (18 / 0 / 2).
+- Item 4 (payout line): a "Payout routing" line is added to the table of `decision.md` and to `decision_b.txt` (line 11): 20 / 0 / 0, 21 attempts, 20/20 priced, 0.000245075 USD per question, with the caveat that the reference query for a new question is not measured.
+- The recommendation does not change; `outputs/decision_b.txt` and the lines cited in `slide3-sources.md` (lines 6, 9 and 10) are unchanged.
 
-Commit before review: `03b61a0` — commit after review: *[hash]*.
+Commit before review: `03b61a0` — commit after review: `@@FIX@@`.
+
+*AI use: section 3 of this file (pair B's answer) was written with Claude (AI) at the request of PERKINS Luca on 2026-12-11, together with the changes to `decision.md` and `scripts/decision_b.py` it lists; pair B must confirm them.*

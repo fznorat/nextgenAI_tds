@@ -1,0 +1,39 @@
+1. Single models, final attempts, retries counted in the cost
+   20b  right/wrong/none (18, 2, 0) cost per question 0.0002056
+   120b right/wrong/none (19, 1, 0) cost per question 0.0003841
+
+2. Tipping point 1 (20b alone vs 120b alone)
+   E* = (0.0003841 - 0.0002056) / (2/20 - 1/20) = 0.00357 USD per error
+   E = 50 is 14,007 times E*
+   totals at E = 50: 20b 5.0002056, 120b 2.5003841
+
+3. Tipping point 2 (120b alone vs the day panel, same outcome)
+   day panel right/wrong/none (19, 1, 0) known calls per question 0.0005897 (day model counted 0)
+   120b alone known calls per question 0.0003841 -> no price >= 0 of the day model makes the panel cheaper
+
+4. Wilson 95 % interval, n = 20
+   0/20: 0.0 % to 16.1 %, error part at the upper bound 8.06 USD per question
+   1/20: 0.9 % to 23.6 %, error part at the upper bound 11.81 USD per question
+   2/20: 2.8 % to 30.1 %, error part at the upper bound 15.05 USD per question
+   recommended routing rule (0 wrong, 2 none): 8.06 + 0.50 = 8.56 USD/q; 120b alone 11.81; 20b alone 15.05
+   routing rule beats 120b at the upper bounds while its own calls cost less than 3.25 USD/q
+
+5. Modified case: gpt-oss-120b withdrawn (it answers nothing and stays in n, it does not vote)
+   day panel right/wrong/none (16, 0, 4) (pair C: 16/0/4)
+   20b alone vs day panel: E* = (4/20 x 5 + p) / (2/20 - 0/20) = 10.0000 + 10 x p USD per error
+   panel cheaper at E = 50 while p < 4.0000 USD per question
+   20b alone vs answering nothing: 20/20 x A = 5 = 0.0002056 + 2/20 x E -> E* = 49.9979 USD per error
+   total of the withdrawn model alone: 0 + 20/20 x 5 = 5 USD/q; 20b alone 5.0002056 USD/q
+
+6. Comparison with outputs/analysis_c.txt and analysis.md (text found = same figure)
+   [OK ] E* of tipping point 1: 0.00357
+   [OK ] E over E*: 14,007 times E*
+   [OK ] 20b per question: 0.0002056
+   [OK ] 120b per question: 0.0003841
+   [OK ] day panel known calls: 0.0005897
+   [OK ] Wilson 1/20: 0.9% to 23.6%
+   [OK ] modified panel outcome: 16/0/4
+   [OK ] modified E* with p = 0: 10.0000 USD
+   [OK ] E* against answering nothing: 49.9979
+
+RESULT: 0 difference with pair C on the figures checked above
