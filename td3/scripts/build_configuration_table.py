@@ -34,9 +34,10 @@ Rules applied (step 1 statement, and `methode-cout-en.md` steps 1 to 4):
 * coverage is costed_attempts / known_usage_attempts;
 * the cost per question divides by the twenty questions asked, not by the answers returned;
 * real spend is a separate column, never added to the API equivalent. `cost_native` is used when the
-  provider supplies it. It is empty on the three Groq routes, and this repository holds no dated
-  proof of the plan actually used, so those lines are N/A, not 0 (`methode-cout-en.md`, step 3:
-  "If the plan cannot be verified, real spend is N/A").
+  provider supplies it. It is empty on the three Groq routes, but those calls ran on the Groq Free
+  plan (`td1/analysis/csv/five-model-summary-en.csv`, column `access_used`; confirmed by PERKINS Luca,
+  pair A, on 2026-12-11; no invoice is committed), so their real spend is 0. A route with an empty
+  `cost_native` and no such evidence stays N/A, not 0 (`methode-cout-en.md`, step 3).
 """
 import argparse
 import csv
@@ -271,15 +272,29 @@ def spend(models, attempts, calls):
     live = [m for m in models if m not in WITHDRAWN]
     native = {m: {r["cost_native"].strip() for r in rows if r["model_requested"] == m}
               for m in live}
-    missing = [m for m, v in native.items() if "" in v or not v]
+    # an empty cost_native on a Groq route is a plan fact, not a measurement: the calls ran on the
+    # Groq Free plan (td1/analysis/csv/five-model-summary-en.csv, access_used)
+    on_plan, missing = [], []
+    for m, v in native.items():
+        if "" in v or not v:
+            groq = all(r["provider"] == "groq" for r in rows if r["model_requested"] == m)
+            (on_plan if groq else missing).append(m)
     if missing:
         return "N/A", ("cost_native empty on " + ", ".join(sorted(missing))
-                       + "; no dated proof of the plan used is committed, so N/A and not 0"
+                       + "; no evidence of the plan used is committed, so N/A and not 0"
                          " (methode-cout-en.md step 3)")
-    total = sum(float(r["cost_native"]) for r in rows)
+    total = sum(float(r["cost_native"]) for r in rows if r["cost_native"].strip())
     files = sorted({TRACE_OF.get(m, TD1_FILE) for m in models})
-    return f"{total:.7f}", (f"cost_native supplied by the provider on all {len(rows)} attempts,"
-                            f" sum {total:.7f} USD, read in {' and '.join(files)}")
+    parts = []
+    if on_plan:
+        parts.append("cost_native empty on " + ", ".join(sorted(on_plan)) + ": 0 because these calls ran "
+                     "on the Groq Free plan (td1/analysis/csv/five-model-summary-en.csv, access_used; "
+                     "confirmed by PERKINS Luca, 2026-12-11; no invoice committed)")
+    supplied = [m for m in live if m not in on_plan]
+    if supplied:
+        parts.append("cost_native supplied by the provider on every attempt of " + ", ".join(sorted(supplied))
+                     + f" (0), read in {' and '.join(files)}")
+    return f"{total:.7f}", "; ".join(parts) + f"; sum {total:.7f} USD"
 
 
 def price_cite(models, prices):
