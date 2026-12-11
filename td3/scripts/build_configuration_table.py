@@ -300,7 +300,8 @@ def line(name, panel_text, threshold, nature, calls, outcomes, attempts, prices,
     sp, evidence = spend(m["models"], attempts, calls)
     pdate, psource = price_cite(m["models"], prices)
     api = f"{m['subtotal']:.7f}" if m["complete"] else "N/A"
-    known_sub = "" if m["complete"] else f"{m['subtotal']:.7f}"
+    # a total that is N/A keeps its known subtotal; with no costable call at all the subtotal is N/A too, not 0
+    known_sub = "" if m["complete"] else (f"{m['subtotal']:.7f}" if m["costed"] > 0 else "N/A")
     per_q = f"{m['subtotal'] / N_QUESTIONS:.7f}" if m["complete"] else "N/A"
     files = sorted({TRACE_OF.get(x, TD1_FILE) for x in m["models"]})
     if m["known"] == 0 and m["attempts"] > 0:

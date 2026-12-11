@@ -115,7 +115,7 @@ projected over a year**:
 
 | Configuration | Known subtotal (USD excl. tax) | On |
 |---|---|---|
-| day model alone | 0.0000000 | 0 of 20 priced calls — nothing is priceable here, so the cost is unknown, not zero |
+| day model alone | N/A | 0 of 20 priced calls — nothing is priceable here, so the cost is unknown, not zero |
 | 2-of-3 quorum of TD 2 | 0.0287885 | 40 of 60 |
 | 2-of-3 quorum of the day | 0.0117944 | 40 of 60 |
 | routing rule — dashboard | 0.0143596 | 30 of 40 |
