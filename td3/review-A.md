@@ -58,6 +58,6 @@ payment) follows from the figures of section 2 of `decision.md`; it is written a
 - Item 4 (payout line): a "Payout routing" line is added to the table of `decision.md` and to `decision_b.txt` (line 11): 20 / 0 / 0, 21 attempts, 20/20 priced, 0.000245075 USD per question, with the caveat that the reference query for a new question is not measured.
 - The recommendation does not change; `outputs/decision_b.txt` and the lines cited in `slide3-sources.md` (lines 6, 9 and 10) are unchanged.
 
-Commit before review: `03b61a0` — commit after review: `@@FIX@@`.
+Commit before review: `03b61a0` — commit after review: `c512bc0`.
 
 *AI use: section 3 of this file (pair B's answer) was written with Claude (AI) at the request of PERKINS Luca on 2026-12-11, together with the changes to `decision.md` and `scripts/decision_b.py` it lists; pair B must confirm them.*
