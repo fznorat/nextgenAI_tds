@@ -1,0 +1,7 @@
+groq:openai/gpt-oss-20b | attempts 21 | right/wrong/none 18 2 0 | API total 0.004112300 | per question 0.000205615 | business 5.00 | total per question 5.000205615
+groq:openai/gpt-oss-120b | attempts 20 | right/wrong/none 19 1 0 | API total 0.007682060 | per question 0.000384103 | business 2.50 | total per question 2.500384103
+E* (20B versus 120B) = 20 x (0.000384103 - 0.000205615) = 0.00356976 USD per error
+routing, 18 right / 0 wrong / 2 no answer: business cost = 0/20 x 50 + 2/20 x 5 = 0.50 USD per question
+routing is cheaper than 120B alone if r + 0.50 < 2.500384103, that is r < 2.000384103 USD per question
+Wilson 95% upper bound for 0 wrong of 20: 16.1 % -> upper-bound error cost 8.06 USD per question
+Wilson 95% upper bound for 1 wrong of 20: 23.6 % -> upper-bound error cost 11.81 USD per question
