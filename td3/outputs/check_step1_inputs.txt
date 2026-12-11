@@ -1,0 +1,53 @@
+Pair A independent check of pair C's analysis_c.py — 126 attempts read
+inputs: traces-td1.csv + traces-day-model.csv, prices day-prices.csv
+
+== Reference values ==
+  [OK ] one reference per question on all six models, 20 questions
+
+== Verdict column recomputed from value against reference ==
+  [OK ] 120 final cells agree with the verdict column: got 120/120 agree, pair C all agree
+
+== Single models: attempts, cost and right/wrong/no answer ==
+  [OK ] gpt-oss-20b attempts: got 21, pair C 21
+  [OK ] gpt-oss-20b right/wrong/no answer: got 18/2/0, pair C 18/2/0
+  [OK ] gpt-oss-20b cost on 20 q (USD): got 0.0041123, pair C 0.0041123
+  [OK ] gpt-oss-20b cost per question (USD): got 0.0002056, pair C 0.0002056
+  [OK ] gpt-oss-120b attempts: got 20, pair C 20
+  [OK ] gpt-oss-120b right/wrong/no answer: got 19/1/0, pair C 19/1/0
+  [OK ] gpt-oss-120b cost on 20 q (USD): got 0.0076821, pair C 0.0076821
+  [OK ] gpt-oss-120b cost per question (USD): got 0.0003841, pair C 0.0003841
+  [OK ] ling-3.0-flash-sante:free attempts: got 20, pair C 20
+  [OK ] ling-3.0-flash-sante:free right/wrong/no answer: got 18/2/0, pair C 18/2/0
+  [OK ] ling-3.0-flash-sante:free price: got N/A (no paid route), pair C N/A (no paid route)
+  [OK ] north-mini-code:free attempts: got 20, pair C 20
+  [OK ] north-mini-code:free right/wrong/no answer: got 13/6/1, pair C 13/6/1
+  [OK ] north-mini-code:free price: got N/A (no paid route), pair C N/A (no paid route)
+  [OK ] qwen3.8-27b attempts: got 25, pair C 25
+  [OK ] qwen3.8-27b right/wrong/no answer: got 15/4/1, pair C 15/4/1
+  [OK ] qwen3.8-27b cost on 20 q (USD): got 0.0211064, pair C 0.0211064
+  [OK ] qwen3.8-27b cost per question (USD): got 0.0010553, pair C 0.0010553
+  [OK ] dots-3-note-preview:free attempts: got 20, pair C 20
+  [OK ] dots-3-note-preview:free right/wrong/no answer: got 15/4/1, pair C 15/4/1
+  [OK ] dots-3-note-preview:free price: got N/A (no paid route), pair C N/A (no paid route)
+
+== 2-of-3 panels ==
+  [OK ] TD 2 panel right/wrong/no answer: got 16/2/2, pair C 16/2/2
+  [OK ] TD 2 panel wrong questions: got ['C10', 'C15'], pair C ['C10', 'C15']
+  [OK ] TD 2 panel known subtotal (USD): got 0.0287885, pair C 0.0287885
+  [OK ] TD 2 panel coverage: got 45/65, pair C 45/65
+  [OK ] day panel right/wrong/no answer: got 19/1/0, pair C 19/1/0
+  [OK ] day panel wrong questions: got ['C19'], pair C ['C19']
+  [OK ] day panel known subtotal (USD): got 0.0117944, pair C 0.0117944
+  [OK ] day panel coverage: got 41/61, pair C 41/61
+
+== Wilson 95 % intervals, n = 20 ==
+  [OK ] 0/20 wrong: got 0.0% to 16.1%, pair C 0.0% to 16.1%
+  [OK ] 1/20 wrong: got 0.9% to 23.6%, pair C 0.9% to 23.6%
+  [OK ] 2/20 wrong: got 2.8% to 30.1%, pair C 2.8% to 30.1%
+  [OK ] 3/20 wrong: got 5.2% to 36.0%, pair C 5.2% to 36.0%
+
+== Tipping point, 20b alone against 120b alone ==
+  [OK ] E* (USD per error): got 0.00357, pair C 0.00357
+  [OK ] both configurations cost the same at E*: got 0.000562591 and 0.000562591, pair C equal
+
+RESULT: 0 difference with pair C on every figure checked above
