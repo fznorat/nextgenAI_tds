@@ -13,7 +13,7 @@ independently of `build_configuration_table.py`:
   `openai/gpt-oss-20b`; check `reference` (local, no model call).
 - Attempts read in [`../td1/data/traces/traces-td1.csv`](../td1/data/traces/traces-td1.csv):
   4 × 120b + 17 × 20b, including the HTTP 429 on 20b C19 (no token, cost 0).
-- Prices: [`day-prices.csv`](day-prices.csv), Groq Developer, 2026-12-02 — 120b 0.33 / 0.71,
+- Prices: [`data/day-prices.csv`](data/day-prices.csv), Groq Developer, 2026-12-02 — 120b 0.33 / 0.71,
   20b 0.17 / 0.36 USD per million tokens (input / output).
 
 | Field | Pair A | Pair C recomputation | Difference |

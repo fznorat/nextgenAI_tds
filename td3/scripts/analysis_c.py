@@ -4,7 +4,7 @@
 Reads only committed files, no network call. Run from the repository root:
     python td3/scripts/analysis_c.py
 Prints, per single model and per 2-of-3 panel: attempts, tokens, API-equivalent cost at the
-day prices (td3/day-prices.csv, 2026-12-02), right / wrong / no answer on the twenty questions,
+day prices (td3/data/day-prices.csv, 2026-12-02), right / wrong / no answer on the twenty questions,
 then the Wilson 95 % intervals and the tipping point between gpt-oss-20b and gpt-oss-120b.
 """
 import csv
@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TRACES = ROOT / "td1/data/traces/traces-td1.csv"
-DAY_TRACES = ROOT / "td3/traces-day-model.csv"
-PRICES = ROOT / "td3/day-prices.csv"
+DAY_TRACES = ROOT / "td3/data/traces-day-model.csv"
+PRICES = ROOT / "td3/data/day-prices.csv"
 N = 20
 Z = 1.96
 

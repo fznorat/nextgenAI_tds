@@ -36,7 +36,7 @@ Final attempts on 20 questions (OK = equals reference; WRONG = executed wrong va
 | Dots | N/A | kit cost method, 2026-10-14 |
 | Ling | N/A | OpenRouter endpoints, 2026-12-02 |
 
-Failure causes (inspect SQL in traces): 20B C02/C11 wrong birth-year windows; 120B C19 exact birthday only; Cohere C02 and Dots C17 syntax errors; Qwen C12 malformed SQL fence rejected. C08–C11 and C15–C19 wrong values mostly reflect incorrect age windows or birthday boundaries; Ling C18 requires the order to fall on the birthday, C19 restricts the birth date to an exact birthday. Six TD1 HTTP 429 retries are access failures, not reasoning errors. See `day-prices.csv` for exact sources.
+Failure causes (inspect SQL in traces): 20B C02/C11 wrong birth-year windows; 120B C19 exact birthday only; Cohere C02 and Dots C17 syntax errors; Qwen C12 malformed SQL fence rejected. C08–C11 and C15–C19 wrong values mostly reflect incorrect age windows or birthday boundaries; Ling C18 requires the order to fall on the birthday, C19 restricts the birth date to an exact birthday. Six TD1 HTTP 429 retries are access failures, not reasoning errors. See `../data/day-prices.csv` for exact sources.
 
 ---
 
@@ -90,4 +90,4 @@ Tipping point: 20B vs 120B at E = 0.00356976 USD/error. Routing vs 120B: at E=50
 
 Wilson 95%: 0/20 wrong for routing -> 0–16.1%; upper-bound error cost about 8.06 USD/q. Limits: small correlated benchmark, stored references, replayed Ling, missing prices, no real-traffic or payment-validation cost measurement, no guaranteed correctness.
 
-Evidence: `decision.md`, `outputs/decision_b.txt`, `day-prices.csv`, TD1 traces and Pair C analysis (rerun with E=50, A=5).
+Evidence: `../decision.md`, `../outputs/decision_b.txt`, `../data/day-prices.csv`, TD1 traces and Pair C analysis (rerun with E=50, A=5).

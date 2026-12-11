@@ -46,4 +46,4 @@ Wilson 95% interval for routing's 0 wrong of 20 is 0–16.1%; its upper-bound er
 
 ## 5. Reproducibility and disclosure
 
-Evidence: `outputs/decision_b.txt`, `scripts/decision_b.py`, `day-prices.csv`, TD1 traces and references, TD2 rule and vote. AI assistance (ChatGPT) was used to revise code, calculations and wording; script executed offline against the supplied repository snapshot. Group members must verify the assumptions, payment check, contributor names and agreement with Pair A/C before final submission. No human cross-review is claimed here.
+Evidence: `outputs/decision_b.txt`, `scripts/decision_b.py`, `data/day-prices.csv`, TD1 traces and references, TD2 rule and vote. AI assistance (ChatGPT) was used to revise code, calculations and wording; script executed offline against the supplied repository snapshot. Group members must verify the assumptions, payment check, contributor names and agreement with Pair A/C before final submission. No human cross-review is claimed here.

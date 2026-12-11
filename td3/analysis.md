@@ -8,8 +8,8 @@ python td3/scripts/analysis_c.py      # output saved in td3/outputs/analysis_c.t
 ```
 
 Inputs: [`../td1/data/traces/traces-td1.csv`](../td1/data/traces/traces-td1.csv) (106 real attempts),
-[`traces-day-model.csv`](traces-day-model.csv) (20 **replayed** lines of the day model),
-[`day-prices.csv`](day-prices.csv) (Groq Developer prices dated 2026-12-02, USD excl. tax per million tokens).
+[`data/traces-day-model.csv`](data/traces-day-model.csv) (20 **replayed** lines of the day model),
+[`data/day-prices.csv`](data/day-prices.csv) (Groq Developer prices dated 2026-12-02, USD excl. tax per million tokens).
 
 > The cost figures below were recomputed by pair C, independently of pair A. They must equal the
 > lines of pair A's configuration table; any difference is recorded in `review-C.md`.
@@ -42,7 +42,7 @@ total_X = calls_X / 20 + (wrong_X / 20) × E + (no_answer_X / 20) × A
 | Our routing rule (TD 2) | real | from pair A's table | from pair A's table | from pair A's table | TD 2 panel per family: 17 / 0 / 3 |
 
 Only the two single Groq models are fully priced: Cohere, Dots and the day model have no paid route
-of the exact same model (`day-prices.csv`), so every configuration that calls them is **N/A** with
+of the exact same model (`data/day-prices.csv`), so every configuration that calls them is **N/A** with
 its coverage, never 0.
 
 New fact visible in the day panel: on **C19**, `gpt-oss-120b` and the day model both return **0**

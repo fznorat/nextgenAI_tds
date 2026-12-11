@@ -9,7 +9,7 @@ output in [`outputs/review_a_check.txt`](outputs/review_a_check.txt).
 ## 1. What was recomputed
 
 **The decision between `gpt-oss-20b` alone and `gpt-oss-120b` alone, and the figures that depend on it**
-(section 2, section 3 and section 4 of `decision.md`), from `traces-td1.csv`, `reference-td1.csv` and `day-prices.csv`
+(section 2, section 3 and section 4 of `decision.md`), from `traces-td1.csv`, `reference-td1.csv` and `data/day-prices.csv`
 (Groq Developer, 2026-12-02), with E = 50 USD per wrong answer and A = 5 USD per abstention:
 
 | Figure | Pair B | Pair A recomputation | Difference |

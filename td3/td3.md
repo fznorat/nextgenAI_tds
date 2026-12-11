@@ -18,7 +18,7 @@ TD 3; nothing below is a result.
 
 ## 1. What TD 2 hands over
 
-The routing rule and its evidence are in [`../td2/td2.md`](../td2/td2.md). Three results of TD 2
+The routing rule and its evidence are in [`../td2/C/outputs/routing/rule-table.md`](../td2/C/outputs/routing/rule-table.md). Three results of TD 2
 decide what TD 3 has to price:
 
 1. **Checking is the cost driver, not the model.** On our batch every model call is free or costs

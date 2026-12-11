@@ -1,6 +1,6 @@
 # TD 3, step 6 — Every figure of slide 3, linked to its evidence
 
-**Slide:** slide 3 of [`NextGenAI_DIA1_subgrp3.pptx`](NextGenAI_DIA1_subgrp3.pptx), "TD3 | Risk-driven business decision".
+**Slide:** slide 3 of [`slides/NextGenAI_DIA1_subgrp3.pptx`](slides/NextGenAI_DIA1_subgrp3.pptx), "TD3 | Risk-driven business decision".
 **Written by:** pair C *[names]*. **Checked by:** *[name, pair]* — three links followed, see §3.
 No network call: every figure is read from committed files.
 
@@ -33,8 +33,8 @@ It contains no call price, so no dated price line enters it.
 | 6 | 120B alone — wrong | 1 | question | cell `groq:openai/gpt-oss-120b:C19` in [`../td1/data/traces/traces-td1.csv`](../td1/data/traces/traces-td1.csv) | `value` 0, `reference` 1990, `verdict` incorrect |
 | 7 | 120B alone — none | 0 | questions | line 6 of [`outputs/decision_b.txt`](outputs/decision_b.txt) | no `sql_invalid` / `sql_rejected` final attempt for 120b |
 | 8 | 120B alone — business $/q | 2.50 | USD per question | line 6 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (`2.500000000`) | 1/20 × 50 + 0/20 × 5 |
-| 9 | Day quorum — right | 19 | questions of 20 | line 9 of [`outputs/decision_b.txt`](outputs/decision_b.txt); line "2-of-3 quorum of the day" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | final attempts of 120b and 20b in `traces-td1.csv` + 20 replayed lines of [`traces-day-model.csv`](traces-day-model.csv); vote `vote_k_sur_n` of TD 2 |
-| 10 | Day quorum — wrong | 1 | question (C19) | cells `groq:openai/gpt-oss-120b:C19` ([`traces-td1.csv`](../td1/data/traces/traces-td1.csv)) and `openrouter:inclusionai/ling-3.0-flash-sante:free:C19` ([`traces-day-model.csv`](traces-day-model.csv)) | both `value` 0 against `reference` 1990: two votes of three agree on a wrong value |
+| 9 | Day quorum — right | 19 | questions of 20 | line 9 of [`outputs/decision_b.txt`](outputs/decision_b.txt); line "2-of-3 quorum of the day" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | final attempts of 120b and 20b in `traces-td1.csv` + 20 replayed lines of [`data/traces-day-model.csv`](data/traces-day-model.csv); vote `vote_k_sur_n` of TD 2 |
+| 10 | Day quorum — wrong | 1 | question (C19) | cells `groq:openai/gpt-oss-120b:C19` ([`traces-td1.csv`](../td1/data/traces/traces-td1.csv)) and `openrouter:inclusionai/ling-3.0-flash-sante:free:C19` ([`data/traces-day-model.csv`](data/traces-day-model.csv)) | both `value` 0 against `reference` 1990: two votes of three agree on a wrong value |
 | 11 | Day quorum — none | 0 | questions | line 9 of [`outputs/decision_b.txt`](outputs/decision_b.txt) | — |
 | 12 | Day quorum — business $/q | 2.50 | USD per question | line 9 of [`outputs/decision_b.txt`](outputs/decision_b.txt) | 1/20 × 50 + 0/20 × 5 |
 | 13 | Customer routing — right | 18 | questions of 20 | line 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt); line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | rule: [`../td2/C/outputs/routing/rule-table.md`](../td2/C/outputs/routing/rule-table.md), column Customer |
@@ -47,7 +47,7 @@ It contains no call price, so no dated price line enters it.
 | # | Figure on the slide | Value | Unit | Evidence | Inputs |
 |---|---|---|---|---|---|
 | 17 | Lower observed business cost vs 120B alone | 80 | % | computed from rows 8 and 16: (2.50 − 0.50) / 2.50 | business cost only: call costs are not included |
-| 18 | Full API-inclusive routing cost | N/A | USD per question | line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv): known subtotal 0.0251337 USD on 40/68 priced calls | prices: lines 2–4 of [`day-prices.csv`](day-prices.csv) (120b, 20b, Qwen, Groq Developer, 2026-12-02); lines 5–6: Cohere and Dots N/A, no paid route of the exact same model |
+| 18 | Full API-inclusive routing cost | N/A | USD per question | line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv): known subtotal 0.0251337 USD on 40/68 priced calls | prices: lines 2–4 of [`data/day-prices.csv`](data/day-prices.csv) (120b, 20b, Qwen, Groq Developer, 2026-12-02); lines 5–6: Cohere and Dots N/A, no paid route of the exact same model |
 
 Note on row 18: pair B's `decision_b.txt` counts 73 calls (39/67, 0.0249398 USD); pair A's table counts 74
 (40/68, 0.0251337 USD). The gap is the `gpt-oss-20b` call on C10 (0.0001939 USD), see
