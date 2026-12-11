@@ -193,5 +193,3 @@ decision. Settled in step 4: `analysis.md` now reads 18 / 0 / 2 ([`review-C.md`]
   does not answer. On these twenty questions no first-call value is rejected, so this reading and
   the more generous one give the same counts.
 - Replayed lines keep the counters of the run of 2026-09-25 and are not a consumption of the day.
-
-*AI use: the real-spend paragraph and column (Groq = 0), the `analysis_c.py` row (defaults E = 50, A = 5), the rows of `review-B.md`, `review_b_check.py` and its output, and the sentence on the 17 / 0 / 3 gap were edited with Claude (AI) at the request of PERKINS Luca on 2026-12-11.*

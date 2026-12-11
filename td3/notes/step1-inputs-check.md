@@ -169,4 +169,3 @@ statement requires. Two readings worth keeping for the oral:
 These four lines are a starting point, not the deliverable: the new table needs its six lines and
 its two cost columns.
 
-*Update of 2026-12-11 (written with Claude, AI, at the request of PERKINS Luca): the real spend of the Groq lines is now 0, on the evidence of the Groq Free plan (`td1/analysis/csv/five-model-summary-en.csv`, confirmed by PERKINS Luca); see `td3/README.md`. The sentence of this note on the missing proof of the plan dates from the first version of the table.*

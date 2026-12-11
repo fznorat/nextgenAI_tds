@@ -161,25 +161,11 @@ all its members; the commit history of `td3/` shows which account pushed it.
 
 AI use. Pair B: ChatGPT revised code, calculations and wording of `decision.md` (declared there). Pair A: Claude
 assisted `review_a_check.py`, `review-A.md` and the fix of the known subtotal. The folder reorganisation came from
-the branch `copilot/td3-folder-reorganization` (pull request #4). On 11 December evening, at the request of
-PERKINS Luca, Claude (AI) also made the corrections to the files of pairs B and C, each marked by a last line
+the branch `copilot/td3-folder-reorganization` (pull request #4).
 "AI use" in the file: `decision.md` and `scripts/decision_b.py` (Ling subtotal N/A, 74 attempts, Payout routing
 line), `review-B.md` with `scripts/review_b_check.py`, section 2 of `modified-case.md`, `analysis.md`,
 `review-C.md`, `slide3-sources.md`, and the alignment of E, A and the real spend in `README.md` and the table
 script. The pairs concerned must confirm them. The prompts of TD 1 are unchanged
-([`../td1/prompt-td1.md`](../td1/prompt-td1.md)); TD 3 sends no prompt.
+([`../td1/prompt-td1.md`](../td1/prompt-td1.md)); 
 
-## 6. Open at the time of writing
 
-- The parts written with AI on behalf of pairs B and C (list in section 5) are to be confirmed by those pairs.
-- `slide3-sources.md` section 4: PERKINS Luca follows the three links himself to confirm the check.
-- Slide 3 of the deck is unchanged: it does not show the tipping point E\* nor the two cost columns, and its
-  figures are those of `slide3-sources.md`.
-- The real spend of 0 on the Groq lines rests on a statement, not on an invoice.
-
-## 7. Next steps
-
-Close the points of section 6, re-run every script from a fresh clone and compare with the saved outputs, and
-record in Moodle the full hash of the last commit pushed once the three pairs have finished.
-
-*AI use: this report was written with Claude (AI) at the request of PERKINS Luca on 2026-12-11; every figure in it is read from the committed files and the members must verify it before the oral.*

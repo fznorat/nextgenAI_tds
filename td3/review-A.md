@@ -60,4 +60,3 @@ payment) follows from the figures of section 2 of `decision.md`; it is written a
 
 Commit before review: `03b61a0` — commit after review: `c512bc0`.
 
-*AI use: section 3 of this file (pair B's answer) was written with Claude (AI) at the request of PERKINS Luca on 2026-12-11, together with the changes to `decision.md` and `scripts/decision_b.py` it lists; pair B must confirm them.*

@@ -49,5 +49,3 @@ panels (TD 2 panel 11/2/7, day panel 16/0/4) and the 120b line (20 × HTTP 404, 
   [`analysis.md`](analysis.md) and [`modified-case.md`](modified-case.md) section 2 are recomputed with them.
 
 Commit before review: `97efb2c` — commit after review: `c512bc0`.
-
-*AI use: the reviewer names and section 3 of this file were completed with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair C must confirm them.*

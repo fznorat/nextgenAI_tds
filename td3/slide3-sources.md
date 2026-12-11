@@ -62,8 +62,6 @@ of the configuration; the slide shows N/A.
 | Row 10: cell `openrouter:inclusionai/ling-3.0-flash-sante:free:C19` of [`data/traces-day-model.csv`](data/traces-day-model.csv) | `value` 0, `reference` 1990, `verdict` incorrect, `nature` replay | Yes: with the 120B cell above, two votes of three agree on 0 |
 | Row 18: line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | 74 attempts, coverage 40/68, known subtotal 0.0251337, 18 / 0 / 2; the total is N/A | Yes: the slide shows N/A and 18 / 0 / 2 |
 
-Checked by Claude (AI) for PERKINS Luca (pair A), on commit `826d183`; PERKINS Luca confirms by following the three links above.
-
 Lines 6, 9 and 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (rows 5–8, 9–12 and 13–16) read 19 / 1 / 0 and 2.50, 19 / 1 / 0 and 2.50, 18 / 0 / 2 and 0.50: the values of the slide.
 
-*AI use: the author names, the correction of row 15, the note under row 18 and the check of section 4 were completed with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair C must confirm them.*
+

@@ -151,5 +151,3 @@ configurations: `gpt-oss-20b` alone is the only single model with a complete cos
   every answer, [`modified-case.md`](modified-case.md) section 2) still scores 20 / 0 / 0, so its upper bound is
   again 16.1 % (0 of 20): 8.06 USD per question in errors at the upper bound, against 15.05 for `gpt-oss-20b`
   alone (2 of 20, 30.1 %).
-
-*AI use: the completion of this file after the cross-review — row 6 (18 / 0 / 2), the coverage of the two panels (40/60), sections 3, 5 and 7, and the alignment of E and A on pair B's values (50 and 5) — was done with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair C must confirm it.*

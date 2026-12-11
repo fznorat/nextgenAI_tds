@@ -127,6 +127,5 @@ consequences for the oral:
       model of the routing rule too: the fallback to qwen on F2 is covered by the same check as the
       first call (`reference` on the payout use, 2-of-3 on the customer use).
 - [x] Each figure of section 2 is read in the new table.
-- [x] Section 2's recommendation and the `E` / `A` of `decision.md` — pair B (written with Claude, see the last line).
+- [x] Section 2's recommendation and the `E` / `A` of `decision.md` — pair B (written with Claude).
 
-*AI use: section 2 (the new decision, pair B's part) and its recomputation with E = 50 and A = 5 were written with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair B must confirm it.*

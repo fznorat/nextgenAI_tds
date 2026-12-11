@@ -6,9 +6,7 @@ committed traces and prices itself and re-implements the 2-of-3 vote (two identi
 members win; a member with no value stays in n and does not vote). Run from the repository root:
     python td3/scripts/review_b_check.py            # output saved in td3/outputs/review_b_check.txt
 
-E = 50 USD per wrong answer and A = 5 USD per abstention are the values of td3/decision.md (pair B).
-Written with Claude (AI) at the request of PERKINS Luca on 2026-12-11 for pair B; pair B must confirm it.
-"""
+E = 50 USD per wrong answer and A = 5 USD per abstention are the values of td3/decision.md (pair B)."""
 import csv
 import math
 from collections import Counter

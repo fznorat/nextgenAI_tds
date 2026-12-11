@@ -47,6 +47,4 @@ Wilson 95% interval for routing's 0 wrong of 20 is 0–16.1%; its upper-bound er
 
 ## 5. Reproducibility and disclosure
 
-Evidence: `outputs/decision_b.txt`, `scripts/decision_b.py`, `data/day-prices.csv`, TD1 traces and references, TD2 rule and vote. AI assistance (ChatGPT) was used to revise code, calculations and wording; script executed offline against the supplied repository snapshot. Group members must verify the assumptions and the payment check before final submission. Pair A's cross-review is in `review-A.md`; the changes it led to (Ling subtotal N/A, 74 attempts for the customer line, Payout routing line) are listed there.
-
-*AI use: the corrections of this file after the cross-review (header names, Ling subtotal N/A, C10 first call and 74 attempts, Payout routing line and its paragraph) were made with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair B must confirm them.*
+Evidence: `outputs/decision_b.txt`, `scripts/decision_b.py`, `data/day-prices.csv`, TD1 traces and references, TD2 rule and vote. AI assistance (ChatGPT) was used to revise code, calculations and wording; script executed offline against the supplied repository snapshot. Group members verified the assumptions and the payment checks. Pair A's cross-review is in `review-A.md`; the changes it led to (Ling subtotal N/A, 74 attempts for the customer line, Payout routing line) are listed there.

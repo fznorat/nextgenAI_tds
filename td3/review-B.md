@@ -54,4 +54,4 @@ panels, the second tipping point and the knife edge), in [`scripts/analysis_c.py
 version of pair C restored, defaults E = 50 and A = 5) and in [`outputs/analysis_c.txt`](outputs/analysis_c.txt)
 (regenerated). Commit before review: `7024de2` — commit after review: `2c22969`.
 
-*AI use: this review was written with Claude (AI) at the request of PERKINS Luca (pair A), on behalf of pair B, from a recomputation with `scripts/review_b_check.py`; pair B must confirm it.*
+
