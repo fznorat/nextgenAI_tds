@@ -86,6 +86,20 @@ CHECK = {
     "F3":  {"dashboard": "none",         "customer": "quorum_2of3", "payout": "reference"},
     "F4":  {"dashboard": "quorum_3of5",  "customer": "quorum_3of5", "payout": "reference"},
 }
+# "If unavailable" column of td2/C/outputs/routing/rule-table.md, in order. The paid route
+# groq-developer:openai/gpt-oss-120b is the same model as groq:openai/gpt-oss-120b, so it is
+# withdrawn with it and never acts as a fallback here.
+FALLBACK = {
+    "F1":  [M120, QWEN, COHERE, DOTS],
+    "F2":  [QWEN],
+    "F2b": [M120],
+    "F3":  [M120, COHERE, DOTS],
+    "F4":  [],                                         # defer, then billed route, then abstain
+}
+
+# Models withdrawn by the provider: every call is refused before any answer (HTTP 404), it stays
+# in attempts, goes into access_failures, carries no token counter and costs 0.
+WITHDRAWN = set()
 
 
 def read(path):
@@ -127,11 +141,22 @@ def value_of(row):
     return row["value"] if row["value"] != "" else None
 
 
+def answer_of(finals, model, case):
+    """What a model returns on a question. A withdrawn model returns nothing at all."""
+    if model in WITHDRAWN:
+        return None
+    return value_of(finals[(model, case)])
+
+
 def vote(finals, panel, case, k):
-    """A k-of-n quorum on `panel`: the winning value, or None when no value reaches k."""
+    """A k-of-n quorum on `panel`: the winning value, or None when no value reaches k.
+
+    A withdrawn member stays in n and does not vote: k is unchanged, so a 2-of-3 whose third
+    member is withdrawn needs the two others to agree.
+    """
     tally = defaultdict(int)
     for model in panel:
-        v = value_of(finals[(model, case)])
+        v = answer_of(finals, model, case)
         if v is not None:
             tally[v] += 1
     if not tally:
@@ -141,36 +166,47 @@ def vote(finals, panel, case, k):
 
 
 def rule_plan(use):
-    """case -> (models actually called, the check applied, the family)."""
+    """case -> (models actually called, the check applied, the family).
+
+    When the first call is withdrawn, the rule moves to the next model of its "If unavailable"
+    chain, and both calls are counted: the refused one and the one that answers. When the chain
+    holds no available model, the rule abstains and only the refused call is counted.
+    """
     plan = {}
     for family, spec in FAMILIES.items():
         check = CHECK[family][use]
         for case in spec["cases"]:
             if check == "quorum_2of3":
-                models = list(PANEL[family])
+                models = list(PANEL[family])            # a withdrawn member stays in n
             elif check == "quorum_3of5":
                 models = list(PANEL["F4"])
             else:                                       # none, reference: the first call only
-                models = [FIRST_CALL[family]]
+                first = FIRST_CALL[family]
+                models = [first]
+                if first in WITHDRAWN:
+                    nxt = next((m for m in FALLBACK[family] if m not in WITHDRAWN), None)
+                    if nxt is not None:
+                        models.append(nxt)              # the refused call plus the next model
             plan[case] = (models, check, family)
     return plan
 
 
 def outcome_single(finals, model, case, reference):
-    v = value_of(finals[(model, case)])
+    v = answer_of(finals, model, case)
     if v is None:
         return "abstention"
     return "correct" if v == reference else "incorrect"
 
 
 def outcome_rule(finals, case, models, check, reference):
-    """What the rule returns on one question, and the calls it made."""
+    """What the rule returns on one question. `models[-1]` is the model expected to answer:
+    on a withdrawn first call it is the next model of the chain."""
     if check == "none":
-        return outcome_single(finals, models[0], case, reference)
+        return outcome_single(finals, models[-1], case, reference)
     if check == "reference":
         # The deterministic check recomputes the reference and rejects a value that disagrees.
         # A rejected value leaves the question without an answer: a check detects, it does not answer.
-        v = value_of(finals[(models[0], case)])
+        v = answer_of(finals, models[-1], case)
         if v is None:
             return "abstention"
         return "correct" if v == reference else "abstention"
@@ -181,11 +217,22 @@ def outcome_rule(finals, case, models, check, reference):
     return "correct" if v == reference else "incorrect"
 
 
+REFUSED = {"tokens_prompt": "", "tokens_completion": "", "latency_ms": "", "cost_native": "",
+           "http_status": "404", "value": "", "verdict": "access_failure", "attempts": "1"}
+
+
 def measure(attempts, prices, calls):
-    """Count and cost a list of (model, case) calls. `calls` may repeat a model across cases."""
+    """Count and cost a list of (model, case) calls. `calls` may repeat a model across cases.
+
+    A call to a withdrawn model is one refused call: no token counter, no cost, and the retries of
+    the original run do not happen, because the refusal comes before any answer.
+    """
     rows = []
     for model, case in calls:
-        rows.extend(attempts[(model, case)])
+        if model in WITHDRAWN:
+            rows.append(dict(REFUSED, model_requested=model, case_id=case))
+        else:
+            rows.extend(attempts[(model, case)])
     known = [r for r in rows if has_tokens(r)]
     costed = [r for r in known if prices.get(r["model_requested"])]
     tin = sum(int(r["tokens_prompt"]) for r in known)
@@ -195,7 +242,9 @@ def measure(attempts, prices, calls):
                    for r in costed)
     elapsed = sum(float(r["latency_ms"]) for r in rows if r["latency_ms"]) / 1000.0
     models = sorted({r["model_requested"] for r in rows})
-    complete = len(costed) == len(known) and len(known) > 0
+    # The total is known when every call that returned an answer can be costed. A refused call is
+    # not an unknown: it costs 0 and its HTTP status is the proof, so it does not force an N/A.
+    complete = len(costed) == len(known)
     return {
         "attempts": len(rows),
         "access_failures": len(rows) - len(known),
@@ -214,9 +263,14 @@ def spend(models, attempts, calls):
     """Real spend and its evidence. Never mixed with the API equivalent."""
     rows = []
     for model, case in calls:
-        rows.extend(attempts[(model, case)])
+        if model not in WITHDRAWN:
+            rows.extend(attempts[(model, case)])
+    if not rows:                     # every call refused: nothing was consumed, nothing was paid
+        return "0.0000000", ("no call returned an answer: every attempt was refused before any "
+                             "answer (HTTP 404), so nothing was consumed and nothing was paid")
+    live = [m for m in models if m not in WITHDRAWN]
     native = {m: {r["cost_native"].strip() for r in rows if r["model_requested"] == m}
-              for m in models}
+              for m in live}
     missing = [m for m, v in native.items() if "" in v or not v]
     if missing:
         return "N/A", ("cost_native empty on " + ", ".join(sorted(missing))
@@ -249,6 +303,10 @@ def line(name, panel_text, threshold, nature, calls, outcomes, attempts, prices,
     known_sub = "" if m["complete"] else f"{m['subtotal']:.7f}"
     per_q = f"{m['subtotal'] / N_QUESTIONS:.7f}" if m["complete"] else "N/A"
     files = sorted({TRACE_OF.get(x, TD1_FILE) for x in m["models"]})
+    if m["known"] == 0 and m["attempts"] > 0:
+        limitations = ("Every call was refused before any answer, so this line costs 0 and answers "
+                       "nothing: the 0 per question is the price of twenty refusals, not the price "
+                       "of a service. It cannot be compared with a line that answers. " + limitations)
     return {
         "configuration": name,
         "panel": panel_text,
@@ -292,7 +350,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--print", action="store_true", dest="print_only",
                     help="print the table, write no file")
+    ap.add_argument("--withdraw", metavar="MODEL", default=None,
+                    help="model withdrawn by the provider (HTTP 404 on every call): rebuilds the "
+                         "same six lines for the modified case of the day, and writes "
+                         "td3/analysis/csv/modified-case-table.csv instead")
     args = ap.parse_args()
+
+    out_csv = OUT_CSV
+    if args.withdraw:
+        WITHDRAWN.add(args.withdraw)
+        out_csv = OUT_CSV.with_name("modified-case-table.csv")
+        print(f"modified case: {args.withdraw} withdrawn, every call refused (HTTP 404)\n")
 
     attempts, finals = load_traces()
     prices = load_prices()
@@ -414,12 +482,12 @@ def main():
                   f" on {x['coverage']} priced calls")
 
     if not args.print_only:
-        OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-        with open(OUT_CSV, "w", encoding="utf-8", newline="") as f:
+        out_csv.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_csv, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS)
             w.writeheader()
             w.writerows(lines)
-        print(f"\nwritten: {OUT_CSV.relative_to(ROOT)} ({len(lines)} lines)")
+        print(f"\nwritten: {out_csv.relative_to(ROOT)} ({len(lines)} lines)")
 
 
 if __name__ == "__main__":

@@ -14,11 +14,13 @@ committed files; no script here makes a network call.
 | [`scripts/build_configuration_table.py`](scripts/build_configuration_table.py) | the file that computes the table | step 1 — pair A |
 | [`step1-inputs-check.md`](step1-inputs-check.md), [`scripts/check_step1_inputs.py`](scripts/check_step1_inputs.py) | the figures the table rests on, recomputed independently | step 1 — pair A |
 | [`analysis.md`](analysis.md), [`scripts/analysis_c.py`](scripts/analysis_c.py) | tipping point, uncertainty, limits | step 3 — pair C |
+| [`modified-case.md`](modified-case.md) | the fact of the day applied: new table, line-by-line differences | step 5 — pair A |
+| [`analysis/csv/modified-case-table.csv`](analysis/csv/modified-case-table.csv) | **the new table**, same columns as the first | step 5 — pair A |
 | [`td3.md`](td3.md) | the folder's plan, written before the session | — |
 
 Expected later: `decision.md` (step 2, pair B), `review-A.md` / `review-B.md` / `review-C.md`
-(step 4, one per pair, the letter being the pair that **writes** it), `modified-case.md` (step 5),
-`slide3-sources.md` (step 6).
+(step 4, one per pair, the letter being the pair that **writes** it), the recommendation of
+section 2 of `modified-case.md` (pair B), `slide3-sources.md` (step 6).
 
 ## Rebuilding the table from the root of a fresh clone
 
@@ -27,6 +29,9 @@ git clone https://github.com/fznorat/nextgenAI_tds && cd nextgenAI_tds
 python td3/scripts/build_configuration_table.py            # rewrites analysis/csv/configuration-comparison.csv
 python td3/scripts/build_configuration_table.py --print     # print only, writes nothing
 python td3/scripts/check_step1_inputs.py                    # 37 checks on the inputs, exit 0
+
+# step 5, the modified case: the same six lines with the model of the day withdrawn
+python td3/scripts/build_configuration_table.py --withdraw openai/gpt-oss-120b
 ```
 
 Standard library only, Python 3.12 or 3.13. The database of the course is not needed: the table
