@@ -337,8 +337,9 @@ def main():
          "route of the exact same model."),
         ("2-of-3 quorum of the day", [M120, M20, DAY], "real + replay",
          "Mixes real attempts and replayed attempts of the day model, so its counters are not a "
-         "consumption of the day. On C19 the two Groq members both answer 0 against the reference "
-         "1990, so the quorum keeps a wrong value. Total N/A: the day model has no paid route."),
+         "consumption of the day. On C19 gpt-oss-120b and the day model both answer 0 against the "
+         "reference 1990, while gpt-oss-20b answers 1990: the quorum keeps the wrong value by two "
+         "votes to one. Total N/A: the day model has no paid route."),
     ):
         lines.append(line(
             name=name, panel_text=" + ".join(panel), threshold="2 of 3", nature=nature,
