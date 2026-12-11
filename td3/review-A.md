@@ -1,6 +1,6 @@
 # TD 3, step 4 — Cross-review of pair B's decision by pair A
 
-**Reviewers (pair A):** PERKINS Luca, NORAT Faizan — **Reviewed:** [`decision.md`](decision.md) (pair B), with
+**Reviewers (pair A):** PERKINS Luca, VERDES Adrian — **Reviewed:** [`decision.md`](decision.md) (pair B), with
 [`scripts/decision_b.py`](scripts/decision_b.py) and [`outputs/decision_b.txt`](outputs/decision_b.txt), at commit
 `03b61a0` of `main`. No network call: every figure is recomputed from committed files, with
 [`scripts/review_a_check.py`](scripts/review_a_check.py) (plain Python, independent of pair B's script and of ours),

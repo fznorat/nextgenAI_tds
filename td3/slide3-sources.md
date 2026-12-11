@@ -9,7 +9,7 @@ Commands that reproduce the figures, from the repository root:
 ```powershell
 python td3/scripts/decision_b.py                      # output: td3/outputs/decision_b.txt
 python td3/scripts/build_configuration_table.py       # output: td3/analysis/csv/configuration-comparison.csv
-python td3/scripts/analysis_c.py --error-cost 50 --abstention-cost 5   # output: td3/outputs/analysis_c.txt
+python td3/scripts/analysis_c.py                   # output: td3/outputs/analysis_c.txt (E = 200, A = 2, pair C's example; no figure of slide 3 comes from it)
 ```
 
 Formula of the "Business $/q" column ([`decision.md`](decision.md) §3):
