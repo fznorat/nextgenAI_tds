@@ -1,7 +1,7 @@
 # TD 3, step 6 — Every figure of slide 3, linked to its evidence
 
 **Slide:** slide 3 of [`slides/NextGenAI_DIA1_subgrp3.pptx`](slides/NextGenAI_DIA1_subgrp3.pptx), "TD3 | Risk-driven business decision".
-**Written by:** pair C *[names]*. **Checked by:** *[name, pair]* — three links followed, see §3.
+**Written by:** pair C (KUETE Richard, KHADRAOUI Oussama, SAMSOM Clément). **Checked by:** Claude (AI) for PERKINS Luca, pair A, who confirms by following the same three links — see §4.
 No network call: every figure is read from committed files.
 
 Commands that reproduce the figures, from the repository root:
@@ -39,7 +39,7 @@ It contains no call price, so no dated price line enters it.
 | 12 | Day quorum — business $/q | 2.50 | USD per question | line 9 of [`outputs/decision_b.txt`](outputs/decision_b.txt) | 1/20 × 50 + 0/20 × 5 |
 | 13 | Customer routing — right | 18 | questions of 20 | line 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt); line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | rule: [`../td2/C/outputs/routing/rule-table.md`](../td2/C/outputs/routing/rule-table.md), column Customer |
 | 14 | Customer routing — wrong | 0 | questions | same two lines | C10 handled by the `reference` check (F2b) |
-| 15 | Customer routing — none | 2 | questions (C15, C17) | line 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (`- / C15,C17`) | no 2-of-3 majority in the family panel (F3/F4) on C15 and C17 |
+| 15 | Customer routing — none | 2 | questions (C15, C17) | line 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (`- / C15,C17`) | no 3-of-5 majority in the F4 panel (all five models) on C15 and C17 |
 | 16 | Customer routing — business $/q | 0.50 | USD per question | line 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (`0.500000000`) | 0/20 × 50 + 2/20 × 5 |
 
 ## 3. The comparison and the cost note
@@ -49,17 +49,21 @@ It contains no call price, so no dated price line enters it.
 | 17 | Lower observed business cost vs 120B alone | 80 | % | computed from rows 8 and 16: (2.50 − 0.50) / 2.50 | business cost only: call costs are not included |
 | 18 | Full API-inclusive routing cost | N/A | USD per question | line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv): known subtotal 0.0251337 USD on 40/68 priced calls | prices: lines 2–4 of [`data/day-prices.csv`](data/day-prices.csv) (120b, 20b, Qwen, Groq Developer, 2026-12-02); lines 5–6: Cohere and Dots N/A, no paid route of the exact same model |
 
-Note on row 18: pair B's `decision_b.txt` counts 73 calls (39/67, 0.0249398 USD); pair A's table counts 74
-(40/68, 0.0251337 USD). The gap is the `gpt-oss-20b` call on C10 (0.0001939 USD), see
-[`review-A.md`](review-A.md) item 3 and [`review-C.md`](review-C.md) item 2. Both are known subtotals, not
-the cost of the configuration; the slide shows N/A, which holds for both.
+Note on row 18: `decision_b.txt` now counts the same 74 calls as pair A's table (40/68, 0.0251337 USD). An earlier
+version counted 73 (39/67, 0.0249398 USD): the gap was the `gpt-oss-20b` call on C10 (0.0001939 USD), see
+[`review-A.md`](review-A.md) item 3 and [`review-C.md`](review-C.md) item 2. It is a known subtotal, not the cost
+of the configuration; the slide shows N/A.
 
 ## 4. Check by another pair
 
 | Link followed | Value found | Same as the slide? |
 |---|---|---|
-| *[row …]* | | |
-| *[row …]* | | |
-| *[row …]* | | |
+| Row 6: cell `groq:openai/gpt-oss-120b:C19` of [`../td1/data/traces/traces-td1.csv`](../td1/data/traces/traces-td1.csv) | `value` 0, `reference` 1990, `verdict` incorrect, 1 attempt | Yes: 120B alone has 1 wrong |
+| Row 10: cell `openrouter:inclusionai/ling-3.0-flash-sante:free:C19` of [`data/traces-day-model.csv`](data/traces-day-model.csv) | `value` 0, `reference` 1990, `verdict` incorrect, `nature` replay | Yes: with the 120B cell above, two votes of three agree on 0 |
+| Row 18: line "our routing rule of TD 2 — customer" of [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv) | 74 attempts, coverage 40/68, known subtotal 0.0251337, 18 / 0 / 2; the total is N/A | Yes: the slide shows N/A and 18 / 0 / 2 |
 
-Checked by *[name, pair]*, commit *[hash]*.
+Checked by Claude (AI) for PERKINS Luca (pair A), on commit `@@PARENT@@`; PERKINS Luca confirms by following the three links above.
+
+Lines 6, 9 and 10 of [`outputs/decision_b.txt`](outputs/decision_b.txt) (rows 5–8, 9–12 and 13–16) read 19 / 1 / 0 and 2.50, 19 / 1 / 0 and 2.50, 18 / 0 / 2 and 0.50: the values of the slide.
+
+*AI use: the author names, the correction of row 15, the note under row 18 and the check of section 4 were completed with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair C must confirm them.*

@@ -1,6 +1,6 @@
 # TD 3, step 4 — Cross-review of pair A's configuration table by pair C
 
-**Reviewers (pair C):** *[names]* — **Reviewed:** [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv)
+**Reviewers (pair C):** KUETE Richard, KHADRAOUI Oussama, SAMSOM Clément — **Reviewed:** [`analysis/csv/configuration-comparison.csv`](analysis/csv/configuration-comparison.csv)
 and [`analysis/csv/modified-case-table.csv`](analysis/csv/modified-case-table.csv) (pair A), at commit `97efb2c`.
 No network call: every figure is recomputed from committed files.
 
@@ -43,9 +43,11 @@ panels (TD 2 panel 11/2/7, day panel 16/0/4) and the 120b line (20 × HTTP 404, 
 
 ## 3. What was fixed
 
-- Item 2: *[to fill: pair B aligns on pair A's count (rule table), or the group writes the other reading down]*.
-- Item 3: pair C reruns `python td3/scripts/analysis_c.py --error-cost 50 --abstention-cost 5` and
-  updates the totals of `analysis.md` to pair B's values, since pair B owns the use case.
-  *[to fill once done: commit hash]*
+- Item 2: [`scripts/decision_b.py`](scripts/decision_b.py) and [`decision.md`](decision.md) now count the first call of `gpt-oss-20b` on C10 like pair A's table: 74 attempts, 40/68, 0.0251337 USD, outcomes unchanged (18/0/2).
+- Item 3: E = 50 USD and A = 5 USD (pair B owns the use case) are now the defaults of
+  [`scripts/analysis_c.py`](scripts/analysis_c.py); [`outputs/analysis_c.txt`](outputs/analysis_c.txt) and the totals of
+  [`analysis.md`](analysis.md) and [`modified-case.md`](modified-case.md) section 2 are recomputed with them.
 
-Commit before review: *[hash]* — commit after review: *[hash]*.
+Commit before review: `97efb2c` — commit after review: `@@FIX@@`.
+
+*AI use: the reviewer names and section 3 of this file were completed with Claude (AI) at the request of PERKINS Luca on 2026-12-11; pair C must confirm them.*

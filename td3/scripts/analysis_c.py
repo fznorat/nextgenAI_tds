@@ -2,8 +2,8 @@
 """TD 3, pair C: inputs of the tipping point and of the uncertainty, recomputed from committed files.
 
 Reads only committed files, no network call. Run from the repository root:
-    python td3/scripts/analysis_c.py                                   # E = 200, A = 2 (defaults)
-    python td3/scripts/analysis_c.py --error-cost 200 --abstention-cost 2
+    python td3/scripts/analysis_c.py                                   # E = 50, A = 5 (defaults, pair B: decision.md)
+    python td3/scripts/analysis_c.py --error-cost 50 --abstention-cost 5
 
 Prints, per single model and per 2-of-3 panel: attempts, access failures, calls with a token
 counter, coverage, API-equivalent cost at the day prices (td3/data/day-prices.csv, 2026-12-02),
@@ -164,8 +164,8 @@ def table(title, rows, price, ref, E, A):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--error-cost", type=float, default=200.0, help="E, USD per wrong answer (pair B)")
-    ap.add_argument("--abstention-cost", type=float, default=2.0, help="A, USD per question with no answer (pair B)")
+    ap.add_argument("--error-cost", type=float, default=50.0, help="E, USD per wrong answer (pair B)")
+    ap.add_argument("--abstention-cost", type=float, default=5.0, help="A, USD per question with no answer (pair B)")
     args = ap.parse_args()
     E, A = args.error_cost, args.abstention_cost
 
